@@ -1,6 +1,6 @@
 # <div align= "center">Oi! Eu sou o Robert Barbosa</div>
 
-- ###  🧑🏻‍💻 **Desenvolvedor Full-stack Jr**
+- ###  🧑🏻‍💻 **Desenvolvedor Full-stack**
 
 <div align="center">
   <a href="https://github.com/rooberttdev">
