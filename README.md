@@ -7,7 +7,7 @@
 [![LinkedIn](./assets/social-linkedin.svg)](https://www.linkedin.com/in/robert-barbosa-dev/)
 [![GitHub](./assets/social-github.svg)](https://github.com/rooberttdev)
 [![Email](./assets/social-email.svg)](mailto:robertbarbosa.dev@gmail.com)
-[![AWS Builder Center](./assets/social-aws.svg)](https://builder.aws.com/)
+[![AWS Builder Center](./assets/social-aws.svg)](https://builder.aws.com/community/@rooberttdev)
 
 </div>
 
