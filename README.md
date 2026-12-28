@@ -4,10 +4,10 @@
 
 <p>Manaus, Amazonas, Brazil</p>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/robert-barbosa-dev/)
-[![GitHub](https://img.shields.io/badge/GitHub-232F3E?style=flat-square&logo=github&logoColor=white)](https://github.com/rooberttdev)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:robertbarbosa.dev@gmail.com)
-[![AWS Builder Center](https://img.shields.io/badge/AWS%20Builder%20Center-FF9900?style=flat-square&logo=amazonwebservices&logoColor=232F3E)](https://builder.aws.com/)
+[![LinkedIn](./assets/social-linkedin.svg)](https://www.linkedin.com/in/robert-barbosa-dev/)
+[![GitHub](./assets/social-github.svg)](https://github.com/rooberttdev)
+[![Email](./assets/social-email.svg)](mailto:robertbarbosa.dev@gmail.com)
+[![AWS Builder Center](./assets/social-aws.svg)](https://builder.aws.com/)
 
 </div>
 
