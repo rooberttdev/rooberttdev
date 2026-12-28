@@ -1,0 +1,62 @@
+name: Profile statistics
+
+on:
+  schedule:
+    - cron: '33 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-stats.yml'
+      - 'scripts/generate_profile_stats.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-statistics
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out profile source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Render actual GitHub statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate_profile_stats.py
+
+      - name: Publish generated SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=profile-stats
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/$branch" --silent 2>/dev/null; then
+            gh api --method POST "$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          for file in github-summary.svg github-languages.svg github-activity.svg; do
+            test -s "dist-stats/$file"
+            endpoint="$repo/contents/$file"
+            sha="$(gh api "$endpoint?ref=$branch" --jq .sha 2>/dev/null || true)"
+            python3 - "$file" "$branch" "$sha" <<'PY' | gh api --method PUT "$endpoint" --input - --silent
+          import base64, json, pathlib, sys
+          file, branch, sha = sys.argv[1:]
+          payload = {
+              "message": "Refresh profile statistics: " + file,
+              "branch": branch,
+              "content": base64.b64encode((pathlib.Path("dist-stats") / file).read_bytes()).decode(),
+          }
+          if sha:
+              payload["sha"] = sha
+          print(json.dumps(payload))
+          PY
+          done
