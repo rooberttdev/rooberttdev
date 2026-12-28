@@ -73,17 +73,15 @@ I aim to contribute to the developer community by documenting practical learning
 <div align="center">
 
 <a href="https://github.com/rooberttdev">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=rooberttdev&show_icons=true&hide_border=true&bg_color=0B1628&title_color=FF9900&text_color=D6E5F5&icon_color=FF9900" alt="GitHub statistics">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rooberttdev&layout=compact&hide_border=true&bg_color=0B1628&title_color=FF9900&text_color=D6E5F5" alt="Most used languages in public repositories">
+  <img width="49%" src="https://raw.githubusercontent.com/rooberttdev/rooberttdev/profile-stats/github-summary.svg" alt="GitHub profile statistics">
+  <img width="49%" src="https://raw.githubusercontent.com/rooberttdev/rooberttdev/profile-stats/github-languages.svg" alt="Languages in public repositories">
 </a>
 
 <a href="https://github.com/rooberttdev">
-  <img width="70%" src="https://streak-stats.demolab.com/?user=rooberttdev&theme=github-dark-blue&hide_border=true&background=0B1628&ring=FF9900&fire=FF9900&currStreakLabel=FF9900" alt="GitHub contribution streak">
+  <img width="100%" src="https://raw.githubusercontent.com/rooberttdev/rooberttdev/profile-stats/github-activity.svg" alt="Weekly GitHub contributions over the last year">
 </a>
 
-<a href="https://github.com/rooberttdev">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=rooberttdev&bg_color=0b1628&color=d6e5f5&line=ff9900&point=ffffff&area=true&hide_border=true" alt="GitHub contribution activity graph">
-</a>
+<sub>Generated daily from GitHub API data.</sub>
 
 </div>
 
