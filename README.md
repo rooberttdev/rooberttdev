@@ -13,7 +13,7 @@
 
 ## About me
 
-I'm a **Software Engineer** and Full Stack Developer based in Manaus, Brazil, with 3+ years of experience in software development, a Bachelor's degree in Computer Science, and a postgraduate specialization in Software Engineering.
+I'm a **Software Engineer** and Full Stack Developer with 3+ years of experience in software development. I live in Manaus, Brazil, and hold a Bachelor's degree in Computer Science and a postgraduate specialization in Software Engineering.
 
 I develop software for research and development (R&D) initiatives at Instituto Conecthus, working across frontend applications, backend APIs, system integrations, databases, and CI/CD practices. I value maintainable code, thoughtful design, testing, and secure, scalable applications.
 
