@@ -1,0 +1,59 @@
+name: Profile contribution snake
+
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/snake.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate light and dark animations
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?palette=github-light&color_snake=%23F59E0B
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23FF9900
+
+      - name: Publish to dedicated animation branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=profile-snake
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/$branch" --silent 2>/dev/null; then
+            gh api --method POST "$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          for file in github-snake.svg github-snake-dark.svg; do
+            test -s "dist/$file"
+            endpoint="$repo/contents/$file"
+            sha="$(gh api "$endpoint?ref=$branch" --jq .sha 2>/dev/null || true)"
+            python3 - "$file" "$branch" "$sha" <<'PY' | gh api --method PUT "$endpoint" --input - --silent
+          import base64, json, pathlib, sys
+          file, branch, sha = sys.argv[1:]
+          payload = {
+              "message": "Refresh contribution snake: " + file,
+              "branch": branch,
+              "content": base64.b64encode((pathlib.Path("dist") / file).read_bytes()).decode(),
+          }
+          if sha:
+              payload["sha"] = sha
+          print(json.dumps(payload))
+          PY
+          done
